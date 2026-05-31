@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OrçaPlay - Gerador de Orçamentos de Campanhas</title>
+  <link rel="stylesheet" href="style.css?v=1.7">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- ======================================================== -->
+    <!-- PAINEL DE CONTROLE (ESQUERDA)                            -->
+    <!-- ======================================================== -->
+    <aside class="control-panel">
+      
+      <!-- Cabeçalho Principal -->
+      <header class="panel-header">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.785-8.893-.982-.336.076-.67-.135-.747-.472-.076-.336.136-.67.472-.747 3.857-.88 7.15-.494 9.822 1.14.295.18.387.563.206.854zm1.225-2.72c-.227.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.076-1.182-.413.125-.85-.107-.975-.52-.125-.413.107-.85.52-.975 3.666-1.112 8.243-.57 11.345 1.34.367.226.487.707.26 1.075zm.106-2.825C14.39 8.877 8.57 8.685 5.216 9.704c-.51.156-1.05-.133-1.206-.644-.156-.51.133-1.05.644-1.206 3.852-1.17 10.28-.95 14.336 1.457.46.273.61.87.337 1.33-.273.46-.87.61-1.33.337z"/>
+        </svg>
+        <h1>OrçaPlay</h1>
+        <span class="badge">v1.7</span>
+      </header>
+
+      <!-- Abas de Navegação -->
+      <nav class="panel-tabs">
+        <button class="tab-btn active" onclick="switchTab('budget')">Orçamento</button>
+        <button class="tab-btn" onclick="switchTab('database')">Playlists (Banco de Dados)</button>
+      </nav>
+
+      <!-- Conteúdo do Painel -->
+      <div class="panel-content">
+        
+        <!-- ABA 1: GERADOR DE ORÇAMENTOS -->
+        <section id="budget-panel" class="tab-panel active">
+          
+          <div class="form-group">
+            <label for="artistName">Nome do Artista</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </span>
+              <input type="text" id="artistName" class="form-input form-input-icon" placeholder="Nome do Artista" value="">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Músicas</label>
+            <div id="songsListContainer" style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="input-wrapper song-input-wrapper">
+                <span class="input-icon">
+                  <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                  </svg>
+                </span>
+                <input type="text" class="form-input form-input-icon song-name-input" placeholder="Nome da Música" value="" oninput="updateLivePreview()">
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" style="margin-top: 8px; font-size: 11px; padding: 6px 12px; width: auto; font-weight: bold; background-color: rgba(63, 63, 70, 0.4); border-color: var(--app-card-border);" onclick="addSongField()">
+              + Adicionar Música
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label for="totalInvestment">Investimento Total (R$)</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <input type="text" id="totalInvestment" class="form-input form-input-icon" placeholder="Ex: 1.000,00" value="">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guaranteedPlays">Plays Contratados</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <input type="text" id="guaranteedPlays" class="form-input form-input-icon" placeholder="Ex: 20.000" value="">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Selecione as Playlists Incluídas</label>
+            <div class="playlist-selector-box">
+              <div class="search-bar">
+                <input type="text" id="searchSelectorInput" class="form-input" placeholder="Buscar playlist..." oninput="filterSelectorPlaylists()">
+              </div>
+              <div class="playlist-checkbox-list" id="playlistCheckboxList">
+                <!-- Populado dinamicamente via JS -->
+              </div>
+            </div>
+            <div style="font-size: 11px; color: var(--app-text-muted); margin-top: 8px; text-align: right;" id="selectedCountText">
+              0 playlists selecionadas
+            </div>
+          </div>
+
+          <!-- Incluir Dados de Pagamento -->
+          <div class="form-group" style="margin-top: 24px; border-top: 1px solid var(--app-card-border); padding-top: 20px;">
+            <label class="playlist-item-cb" style="display: flex; justify-content: space-between; align-items: center; background-color: rgba(39, 39, 42, 0.3); border-color: var(--app-card-border); cursor: pointer;">
+              <div class="playlist-cb-left">
+                <span class="playlist-cb-name" style="font-weight: 600;">Dados de Pagamento</span>
+              </div>
+              <div class="playlist-cb-right">
+                <input type="checkbox" id="togglePayment" onchange="togglePaymentDetails(event)" style="accent-color: var(--spotify-green); width: 16px; height: 16px; cursor: pointer;">
+              </div>
+            </label>
+          </div>
+
+        </section>
+
+        <!-- ABA 2: BANCO DE PLAYLISTS (CRUD) -->
+        <section id="database-panel" class="tab-panel">
+          
+          <div class="db-actions">
+            <button class="btn btn-primary" onclick="openAddPlaylistModal()">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Nova Playlist
+            </button>
+          </div>
+
+          <div class="form-group">
+            <input type="text" id="searchDbInput" class="form-input" placeholder="Pesquisar no banco..." oninput="filterDbPlaylists()">
+          </div>
+
+          <div class="db-playlist-list" id="dbPlaylistList">
+            <!-- Populado dinamicamente via JS -->
+          </div>
+
+          <!-- Seção de Import/Export Backup -->
+          <div class="backup-section">
+            <h3 style="font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; color: var(--app-text);">
+              Backup do Banco de Dados
+            </h3>
+            <div class="backup-grid">
+              <button class="btn btn-secondary" onclick="exportDatabase()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Exportar
+              </button>
+              <button class="btn btn-secondary" onclick="triggerImport()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                </svg>
+                Importar
+              </button>
+            </div>
+            <input type="file" id="importFileInput" style="display: none;" accept=".json" onchange="importDatabase(event)">
+          </div>
+
+        </section>
+
+      </div>
+    </aside>
+
+    <!-- ======================================================== -->
+    <!-- PREVIEW DO ORÇAMENTO (DIREITA)                           -->
+    <!-- ======================================================== -->
+    <main class="preview-panel">
+      
+      <!-- Barra de Ações Flutuantes -->
+      <div class="preview-actions-bar">
+        <div class="preview-actions-title">
+          <span></span> Orçamento em Tempo Real
+        </div>
+        <div class="preview-actions-buttons">
+          <button class="btn btn-primary" onclick="generatePdfBudget()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Salvar PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Folha A4 Virtual -->
+      <div class="budget-sheet-container" id="printableArea">
+        <article class="budget-sheet">
+          
+          <!-- Card de Cabeçalho Superior -->
+          <div class="sheet-header-card">
+            <div class="sheet-header-main-brand">
+              <div class="sonic-brand-logo">
+                <div class="sonic-diamond-border"></div>
+                <div class="sonic-diamond-core"></div>
+              </div>
+              <h2 class="sheet-header-title" id="previewHeaderTitle">Orçamento de Campanha</h2>
+            </div>
+            <div class="sheet-header-subtitle">
+              Distribuição em Playlists <span>•</span> Spotify
+            </div>
+          </div>
+
+          <!-- Informações do Cliente -->
+          <div class="sheet-client-section">
+            <h1 class="sheet-artist-name" id="previewArtistName">Artista</h1>
+            <div class="sheet-music-name">
+              <span id="previewSongLabel">Música:</span> <span id="previewSongName">Música</span>
+            </div>
+          </div>
+
+          <!-- Grid de Métricas Principais (Investimento e Plays) -->
+          <div class="sheet-summary-grid">
+            
+            <div class="sheet-summary-card cost-card">
+              <div class="sheet-summary-label">Investimento Total</div>
+              <div class="sheet-summary-value">R$ <span id="previewTotalInvestment">0,00</span></div>
+              <div class="sheet-summary-desc">Valor da campanha</div>
+            </div>
+
+            <div class="sheet-summary-card plays-card">
+              <div class="sheet-summary-label">Plays Contratados</div>
+              <div class="sheet-summary-value" id="previewGuaranteedPlays">0</div>
+              <div class="sheet-summary-desc">Total garantido</div>
+            </div>
+
+          </div>
+
+          <!-- Tabela de Playlists Incluídas -->
+          <div class="sheet-playlists-section">
+            <h3 class="sheet-section-title">Playlists Incluídas</h3>
+            
+            <table class="sheet-table" id="previewTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Playlist</th>
+                  <th style="text-align: right;">Link</th>
+                </tr>
+              </thead>
+              <tbody id="previewTableBody">
+                <!-- Populado dinamicamente via JS -->
+              </tbody>
+            </table>
+            
+            <div class="sheet-no-playlists" id="noPlaylistsPlaceholder" style="display: none;">
+              Nenhuma playlist selecionada para esta campanha.
+            </div>
+          </div>
+
+          <!-- Selo de Pioneirismo -->
+          <div class="sheet-pioneer-badge">
+            <div class="sheet-pioneer-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00d95a" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+              </svg>
+            </div>
+            <div class="sheet-pioneer-text">
+              Pioneiros em campanhas de playlists no Brasil desde 2018. Curadoria 100% orgânica.
+            </div>
+          </div>
+
+          <!-- Informações Adicionais / Condições -->
+          <div class="sheet-notes-section">
+            <div class="sheet-notes-item">
+              <strong>Prazo de Execução:</strong> 30 dias corridos.
+            </div>
+            <div class="sheet-notes-item" style="margin-top: 8px;">
+              <strong>Renovação:</strong> Após o término dos 30 dias, falaremos sobre a possibilidade da renovação do plano para o próximo período.
+            </div>
+          </div>
+
+          <!-- Dados de Pagamento (Opcional) -->
+          <div class="sheet-payment-section" id="sheetPaymentSection" style="display: none;">
+            <div class="sheet-payment-title">Dados de Pagamento</div>
+            <div class="sheet-payment-content">
+              <div class="sheet-payment-item"><strong>Condições de Pagamento:</strong> Pagamento via Pix</div>
+              <div class="sheet-payment-item" style="margin-top: 4px;"><strong>Chave Pix (CNPJ):</strong> 45.444.256/0001-26</div>
+              <div class="sheet-payment-item" style="margin-top: 4px;"><strong>Beneficiário:</strong> Lado de Cá Produções</div>
+            </div>
+          </div>
+
+          <!-- Divisor e Rodapé do Orçamento -->
+          <div class="sheet-divider"></div>
+          <footer class="sheet-footer">
+            Orçamento gerado para <span id="footerArtistName">Artista</span> • Campanha de distribuição em playlists Spotify
+          </footer>
+
+        </article>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: CADASTRAR / EDITAR PLAYLIST                       -->
+  <!-- ======================================================== -->
+  <div class="modal-overlay" id="playlistModal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="modalTitle">Cadastrar Playlist</h2>
+        <button class="modal-close" onclick="closePlaylistModal()">&times;</button>
+      </header>
+      <div class="modal-body">
+        <input type="hidden" id="modalPlaylistId">
+        
+        <div class="form-group">
+          <label for="modalPlaylistName">Nome da Playlist</label>
+          <input type="text" id="modalPlaylistName" class="form-input" placeholder="Ex: Bom Dia Alto Astral">
+        </div>
+
+        <div class="form-group">
+          <label for="modalPlaylistUrl">Link do Spotify</label>
+          <input type="url" id="modalPlaylistUrl" class="form-input" placeholder="Ex: https://open.spotify.com/playlist/...">
+        </div>
+
+        <div class="form-group">
+          <label for="modalPlaylistFollowers">Seguidores (Opcional)</label>
+          <input type="text" id="modalPlaylistFollowers" class="form-input" placeholder="Ex: 120.000">
+        </div>
+      </div>
+      <footer class="modal-footer">
+        <button class="btn btn-secondary" style="width: auto;" onclick="closePlaylistModal()">Cancelar</button>
+        <button class="btn btn-primary" style="width: auto;" onclick="savePlaylist()">Salvar Playlist</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="database.js?v=1.7"></script>
+  <script src="app.js?v=1.7"></script>
+</body>
+</html>

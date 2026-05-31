@@ -1,0 +1,1498 @@
+/* 
+ * OrçaPlay - Estilos Globais e Design System
+ * Uma estética premium inspirada no Spotify e design moderno de alta fidelidade.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
+:root {
+  /* Cores - Aplicativo (Tema Escuro Premium) */
+  --app-bg: #09090b;
+  --app-card-bg: rgba(24, 24, 27, 0.7);
+  --app-card-border: rgba(63, 63, 70, 0.4);
+  --app-text: #f4f4f5;
+  --app-text-muted: #a1a1aa;
+  
+  /* Cores Identidade (Spotify / Neon) */
+  --spotify-green: #1db954;
+  --spotify-green-hover: #1ed760;
+  --neon-green: #00d95a;
+  --danger-red: #ef4444;
+  --danger-red-hover: #dc2626;
+  --accent-blue: #3b82f6;
+
+  /* Cores - Orçamento (Visual Impresso/Folha) */
+  --sheet-bg: #ffffff;
+  --sheet-text: #18181b;
+  --sheet-text-muted: #71717a;
+  --sheet-card-bg: #1c1c1e;
+  --sheet-card-accent-green: #00d95a;
+  --sheet-card-accent-gray: #4b5563;
+  --sheet-table-header: #111112;
+  --sheet-table-row-even: #fbfbfb;
+  --sheet-table-border: #e4e4e7;
+
+  /* Fontes */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Efeitos */
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset e Configurações Globais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(29, 185, 84, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Container do App */
+.app-container {
+  display: grid;
+  grid-template-columns: 450px 1fr;
+  height: 100vh;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------- */
+/* PAINEL DE CONTROLE (ESQUERDA)                         */
+/* ---------------------------------------------------- */
+.control-panel {
+  background-color: rgba(15, 15, 17, 0.85);
+  border-right: 1px solid var(--app-card-border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 10;
+}
+
+/* Cabeçalho do Painel */
+.panel-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--app-card-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel-header svg {
+  color: var(--spotify-green);
+  animation: pulse 2s infinite;
+}
+
+.panel-header h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.panel-header .badge {
+  background-color: rgba(29, 185, 84, 0.15);
+  color: var(--spotify-green-hover);
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Abas de Navegação (Tabs) */
+.panel-tabs {
+  display: flex;
+  padding: 12px 24px 0 24px;
+  gap: 8px;
+  border-bottom: 1px solid rgba(63, 63, 70, 0.2);
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: var(--app-text-muted);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 16px;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.tab-btn:hover {
+  color: var(--app-text);
+}
+
+.tab-btn.active {
+  color: var(--spotify-green);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  background-color: var(--spotify-green);
+  border-radius: 9999px;
+}
+
+/* Conteúdo das Abas */
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Scrollbar Personalizada para o Painel */
+.panel-content::-webkit-scrollbar {
+  width: 6px;
+}
+.panel-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+.panel-content::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+}
+.panel-content::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Estilos de Formulários */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--app-text-muted);
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--app-text-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.form-input {
+  width: 100%;
+  background-color: rgba(39, 39, 42, 0.5);
+  border: 1px solid var(--app-card-border);
+  color: var(--app-text);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  transition: var(--transition-smooth);
+}
+
+.form-input-icon {
+  padding-left: 42px;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--spotify-green);
+  box-shadow: 0 0 0 2px rgba(29, 185, 84, 0.15);
+  background-color: rgba(39, 39, 42, 0.8);
+}
+
+/* Seletor de Playlists Interativo */
+.playlist-selector-box {
+  background-color: rgba(24, 24, 27, 0.5);
+  border: 1px solid var(--app-card-border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.search-bar {
+  margin-bottom: 12px;
+}
+
+.playlist-checkbox-list {
+  max-height: 250px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+.playlist-checkbox-list::-webkit-scrollbar {
+  width: 4px;
+}
+.playlist-checkbox-list::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.playlist-item-cb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgba(39, 39, 42, 0.3);
+  border: 1px solid transparent;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: var(--transition-smooth);
+}
+
+.playlist-item-cb:hover {
+  background-color: rgba(39, 39, 42, 0.7);
+  border-color: rgba(255, 255, 255, 0.05);
+}
+
+.playlist-item-cb.selected {
+  background-color: rgba(29, 185, 84, 0.08);
+  border-color: rgba(29, 185, 84, 0.3);
+}
+
+.playlist-cb-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.playlist-cb-left input[type="checkbox"] {
+  accent-color: var(--spotify-green);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.playlist-cb-name {
+  font-size: 13px;
+  font-weight: 500;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.playlist-cb-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.playlist-cb-followers {
+  font-size: 11px;
+  color: var(--app-text-muted);
+}
+
+.playlist-cb-link {
+  color: var(--app-text-muted);
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+}
+
+.playlist-cb-link:hover {
+  color: var(--spotify-green);
+  opacity: 1;
+}
+
+/* Painel do Banco de Dados */
+.db-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--spotify-green);
+  color: #000000;
+}
+
+.btn-primary:hover {
+  background-color: var(--spotify-green-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(29, 185, 84, 0.2);
+}
+
+.btn-secondary {
+  background-color: rgba(39, 39, 42, 0.7);
+  color: var(--app-text);
+  border: 1px solid var(--app-card-border);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(63, 63, 70, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-danger {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--danger-red);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background-color: var(--danger-red);
+  color: #ffffff;
+}
+
+.btn-icon-only {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+}
+
+/* Lista de Playlists no Banco de Dados */
+.db-playlist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.db-playlist-card {
+  background-color: rgba(24, 24, 27, 0.5);
+  border: 1px solid var(--app-card-border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: var(--transition-smooth);
+}
+
+.db-playlist-card:hover {
+  border-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.db-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.db-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  max-width: 260px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.db-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.db-card-action-btn {
+  background: none;
+  border: none;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.db-card-action-btn:hover {
+  color: var(--app-text);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.db-card-action-btn.delete-btn:hover {
+  color: var(--danger-red);
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.db-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--app-text-muted);
+}
+
+.db-card-meta a {
+  color: var(--spotify-green);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.db-card-meta a:hover {
+  text-decoration: underline;
+}
+
+/* Import/Export Backup Buttons */
+.backup-section {
+  margin-top: 32px;
+  border-top: 1px solid var(--app-card-border);
+  padding-top: 24px;
+}
+
+.backup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Modais */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.25s ease;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #18181b;
+  border: 1px solid var(--app-card-border);
+  border-radius: 16px;
+  width: 90%;
+  max-width: 480px;
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--app-card-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--app-text-muted);
+  cursor: pointer;
+  font-size: 20px;
+  transition: var(--transition-smooth);
+}
+
+.modal-close:hover {
+  color: var(--app-text);
+}
+
+.modal-body {
+  padding: 24px;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--app-card-border);
+  background-color: rgba(9, 9, 11, 0.4);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ---------------------------------------------------- */
+/* PREVIEW DO ORÇAMENTO (DIREITA)                       */
+/* ---------------------------------------------------- */
+.preview-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+  position: relative;
+  background-color: #0e0e11;
+  padding: 40px;
+  align-items: center;
+}
+
+/* Barra de ações flutuantes no preview */
+.preview-actions-bar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  max-width: 800px;
+  background-color: rgba(24, 24, 27, 0.8);
+  border: 1px solid var(--app-card-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 14px 24px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  z-index: 5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.preview-actions-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--app-text-muted);
+}
+
+.preview-actions-title span {
+  width: 8px;
+  height: 8px;
+  background-color: var(--spotify-green);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 10px var(--spotify-green);
+}
+
+.preview-actions-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.preview-actions-buttons .btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  width: auto;
+}
+
+/* Folha Física de Visualização (A4 Virtual) */
+.budget-sheet-container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  justify-content: center;
+}
+
+.budget-sheet {
+  background-color: var(--sheet-bg);
+  color: var(--sheet-text);
+  width: 100%;
+  min-height: 1128px; /* Proporção aproximada de A4 (1:1.41) */
+  padding: 45px 50px;
+  border-radius: 8px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  position: relative;
+  font-family: Arial, sans-serif; /* Preservando estilo limpo do original */
+}
+
+/* Otimização de visualização para exportação direta de PDF */
+.budget-sheet.generating-pdf {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  width: 210mm !important;
+  min-height: 297mm !important;
+  padding: 45px 50px !important;
+  box-sizing: border-box !important;
+}
+
+/* Margem ou fundo leve de simulação de papel */
+.budget-sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #1db954 0%, #00d95a 100%);
+  border-radius: 8px 8px 0 0;
+}
+
+/* Cabeçalho do Orçamento (Identidade Visual) */
+.sheet-header-card {
+  background-color: var(--sheet-card-bg);
+  border-radius: 12px;
+  padding: 35px 35px 35px 35px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.sheet-header-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(29, 185, 84, 0.12) 0%, transparent 70%);
+  transform: translate(25%, -25%);
+  pointer-events: none;
+}
+
+/* Sonic Lab minimalist logo */
+.sheet-header-main-brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.sonic-brand-logo {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.sonic-diamond-border {
+  position: absolute;
+  inset: 0;
+  transform: rotate(45deg);
+  border: 2px solid #00d95a;
+  box-sizing: border-box;
+}
+
+.sonic-diamond-core {
+  position: absolute;
+  inset: 6px;
+  background-color: #00d95a;
+  animation: sonic-core-glow 2s ease-in-out infinite;
+}
+
+@keyframes sonic-core-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.sheet-header-title {
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 0;
+  line-height: 1;
+}
+
+.sheet-header-subtitle {
+  color: var(--sheet-card-accent-green);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.sheet-header-subtitle span {
+  color: #71717a;
+  margin: 0 6px;
+}
+
+/* Dados do Cliente */
+.sheet-client-section {
+  margin-bottom: 35px;
+  padding-left: 5px;
+}
+
+.sheet-artist-name {
+  color: var(--sheet-card-accent-green);
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.sheet-music-name {
+  color: #4b5563;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Cards de Resumo */
+.sheet-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.sheet-summary-card {
+  background-color: var(--sheet-card-bg);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+}
+
+.sheet-summary-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15px;
+  bottom: 15px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+}
+
+.sheet-summary-card.cost-card::before {
+  background-color: var(--sheet-card-accent-green);
+}
+
+.sheet-summary-card.plays-card::before {
+  background-color: var(--sheet-card-accent-gray);
+}
+
+.sheet-summary-label {
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-left: 4px;
+}
+
+.sheet-summary-value {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.sheet-summary-desc {
+  color: #6b7280;
+  font-size: 11px;
+  padding-left: 4px;
+}
+
+/* Seção de Playlists */
+.sheet-playlists-section {
+  margin-bottom: 45px;
+}
+
+.sheet-section-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sheet-section-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  background-color: var(--sheet-card-accent-green);
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* Tabela de Playlists */
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.sheet-table th {
+  background-color: var(--sheet-table-header);
+  color: #ffffff;
+  text-align: left;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 14px 18px;
+  text-transform: capitalize;
+}
+
+.sheet-table th:first-child {
+  width: 60px;
+  text-align: center;
+}
+
+.sheet-table th:last-child {
+  text-align: right;
+  width: 120px;
+}
+
+.sheet-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--sheet-table-border);
+  color: #1f2937;
+  font-weight: 500;
+}
+
+.sheet-table tr {
+  transition: background-color 0.15s ease;
+}
+
+.sheet-table tr:nth-child(even) td {
+  background-color: var(--sheet-table-row-even);
+}
+
+.sheet-table tr:hover td {
+  background-color: rgba(29, 185, 84, 0.03);
+}
+
+.sheet-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sheet-row-number {
+  color: var(--sheet-card-accent-green);
+  font-weight: bold;
+  text-align: center;
+}
+
+.sheet-playlist-link {
+  color: var(--sheet-card-accent-green);
+  text-decoration: none;
+  font-weight: bold;
+  text-align: right;
+  display: block;
+}
+
+.sheet-playlist-link:hover {
+  text-decoration: underline;
+}
+
+.sheet-playlist-followers {
+  color: var(--sheet-text-muted);
+  font-size: 12px;
+  font-weight: normal;
+  margin-left: 6px;
+}
+
+.sheet-no-playlists {
+  padding: 40px;
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+  font-size: 14px;
+  background-color: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+}
+
+/* Selo de Pioneirismo */
+.sheet-pioneer-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: rgba(29, 185, 84, 0.03);
+  border: 1px solid rgba(29, 185, 84, 0.12);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.sheet-pioneer-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-pioneer-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+/* Informações Adicionais / Condições */
+.sheet-notes-section {
+  margin-bottom: 40px;
+  background-color: #f9fafb;
+  border-left: 3px solid var(--sheet-card-accent-green);
+  padding: 16px;
+  border-radius: 0 8px 8px 0;
+  text-align: left;
+}
+
+.sheet-notes-item {
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.sheet-notes-item strong {
+  color: #1f2937;
+}
+
+/* Dados de Pagamento */
+.sheet-payment-section {
+  margin-bottom: 40px;
+  background-color: #f9fafb;
+  border-left: 3px solid var(--accent-blue);
+  padding: 16px;
+  border-radius: 0 8px 8px 0;
+  text-align: left;
+}
+
+.sheet-payment-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #1f2937;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sheet-payment-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+
+.sheet-payment-item {
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.sheet-payment-item strong {
+  color: #1f2937;
+}
+
+/* Divisor Decorativo */
+.sheet-divider {
+  height: 1px;
+  background-color: #e5e7eb;
+  margin-top: auto;
+  margin-bottom: 24px;
+}
+
+/* Rodapé do Orçamento */
+.sheet-footer {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+/* ---------------------------------------------------- */
+/* ANIMAÇÕES                                            */
+/* ---------------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.9; }
+}
+
+/* ---------------------------------------------------- */
+/* RESPONSIVIDADE EM TELA E DESKTOP                     */
+/* ---------------------------------------------------- */
+@media (max-width: 1200px) {
+  .app-container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  
+  .control-panel {
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--app-card-border);
+  }
+  
+  .preview-panel {
+    height: auto;
+    padding: 24px;
+  }
+  
+  .preview-actions-bar {
+    position: static;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .sheet-summary-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .budget-sheet {
+    padding: 25px 20px;
+    min-height: auto;
+  }
+  
+  .sheet-header-card {
+    padding: 20px;
+  }
+  
+  .sheet-header-title {
+    font-size: 24px;
+  }
+  
+  .sheet-artist-name {
+    font-size: 28px;
+  }
+}
+
+/* ==================================================== */
+/* COMPACTAÇÃO DINÂMICA (FIT-TO-PAGE)                  */
+/* ==================================================== */
+
+/* Nível 1: Compacto (4 a 7 playlists, ou músicas adicionais) */
+.budget-sheet.compact-pdf {
+  padding: 30px 40px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-header-card {
+  padding: 20px 24px !important;
+  margin-bottom: 20px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-header-title {
+  font-size: 26px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-client-section {
+  margin-bottom: 20px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-artist-name {
+  font-size: 32px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-summary-grid {
+  gap: 12px !important;
+  margin-bottom: 20px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-summary-card {
+  padding: 16px 20px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-summary-value {
+  font-size: 26px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-playlists-section {
+  margin-bottom: 20px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-section-title {
+  font-size: 16px !important;
+  margin-bottom: 12px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-table th,
+.budget-sheet.compact-pdf .sheet-table td {
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-pioneer-badge {
+  margin-bottom: 12px !important;
+  padding: 8px 12px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-pioneer-text {
+  font-size: 11px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-notes-section,
+.budget-sheet.compact-pdf .sheet-payment-section {
+  margin-bottom: 12px !important;
+  padding: 10px 14px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-notes-item,
+.budget-sheet.compact-pdf .sheet-payment-item {
+  font-size: 11px !important;
+}
+
+.budget-sheet.compact-pdf .sheet-divider {
+  margin-bottom: 12px !important;
+}
+
+
+/* Nível 2: Ultra Compacto (Mais de 7 playlists, ou muito conteúdo) */
+.budget-sheet.ultra-compact-pdf {
+  padding: 20px 30px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-header-card {
+  padding: 12px 20px !important;
+  margin-bottom: 12px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-header-main-brand {
+  gap: 14px !important;
+  margin-bottom: 10px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sonic-brand-logo {
+  width: 24px !important;
+  height: 24px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-header-title {
+  font-size: 22px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-client-section {
+  margin-bottom: 12px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-artist-name {
+  font-size: 26px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-music-name {
+  font-size: 14px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-summary-grid {
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-summary-card {
+  padding: 10px 16px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-summary-value {
+  font-size: 22px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-summary-label {
+  margin-bottom: 6px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-playlists-section {
+  margin-bottom: 12px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-section-title {
+  font-size: 14px !important;
+  margin-bottom: 8px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-table th {
+  padding: 5px 10px !important;
+  font-size: 10px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-table td {
+  padding: 5px 10px !important;
+  font-size: 11px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-pioneer-badge {
+  margin-bottom: 8px !important;
+  padding: 6px 10px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-pioneer-text {
+  font-size: 10px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-notes-section,
+.budget-sheet.ultra-compact-pdf .sheet-payment-section {
+  margin-bottom: 8px !important;
+  padding: 8px 12px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-notes-item,
+.budget-sheet.ultra-compact-pdf .sheet-payment-item {
+  font-size: 10px !important;
+}
+
+.budget-sheet.ultra-compact-pdf .sheet-divider {
+  margin-bottom: 8px !important;
+}
+
+/* ---------------------------------------------------- */
+/* REGRAS DE IMPRESSÃO (PDF EXPORT)                      */
+/* ---------------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 15mm;
+  }
+
+  /* Forçar cores de fundo em navegadores modernos */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    overflow: hidden !important; /* Estritamente impede spillage para 2ª página */
+  }
+
+  /* Ocultar toda a interface de controles */
+  .control-panel,
+  .preview-actions-bar,
+  .modal-overlay,
+  .preview-panel::before {
+    display: none !important;
+  }
+
+  /* Otimizar o painel de visualização */
+  .preview-panel {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    height: 100% !important;
+    width: 100% !important;
+    display: block !important;
+    overflow: hidden !important;
+  }
+
+  .budget-sheet-container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: 100% !important;
+  }
+
+  /* A folha física ocupa a página impressa com margens compactas */
+  .budget-sheet {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Forçar que a barra verde apareça em navegadores antigos */
+  .budget-sheet::before {
+    border-top: 6px solid #1db954 !important;
+    height: 0 !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  /* Compactação de Elementos para Ajuste em Página Única A4 */
+  .sheet-header-card {
+    background-color: #1c1c1e !important;
+    color: #ffffff !important;
+    margin-top: 10px !important;
+    margin-bottom: 20px !important;
+    padding: 24px 28px !important;
+  }
+  
+  .sheet-header-main-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .sonic-diamond-border {
+    border-color: #00d95a !important;
+  }
+
+  .sonic-diamond-core {
+    background-color: #00d95a !important;
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  .sheet-header-title {
+    color: #ffffff !important;
+    font-size: 26px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .sheet-client-section {
+    margin-bottom: 20px !important;
+  }
+
+  .sheet-artist-name {
+    font-size: 32px !important;
+    margin-bottom: 4px !important;
+  }
+
+  .sheet-music-name {
+    font-size: 16px !important;
+  }
+
+  .sheet-summary-grid {
+    gap: 15px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .sheet-summary-card {
+    background-color: #1c1c1e !important;
+    padding: 16px 20px !important;
+  }
+
+  .sheet-summary-value {
+    color: #ffffff !important;
+    font-size: 26px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .sheet-summary-label {
+    margin-bottom: 8px !important;
+  }
+
+  .sheet-playlists-section {
+    margin-bottom: 20px !important;
+  }
+
+  .sheet-section-title {
+    font-size: 18px !important;
+    margin-bottom: 12px !important;
+  }
+
+  /* Compactação de Tabela de Playlists */
+  .sheet-table th {
+    background-color: #111112 !important;
+    color: #ffffff !important;
+    padding: 10px 14px !important;
+    font-size: 11px !important;
+  }
+
+  .sheet-table td {
+    padding: 10px 14px !important;
+    font-size: 13px !important;
+  }
+
+  .sheet-playlist-followers {
+    color: #71717a !important;
+    font-size: 11px !important;
+    margin-left: 6px !important;
+  }
+
+  /* Compactação de Pioneirismo */
+  .sheet-pioneer-badge {
+    background-color: rgba(29, 185, 84, 0.04) !important;
+    border: 1px solid rgba(29, 185, 84, 0.15) !important;
+    padding: 10px 14px !important;
+    margin-bottom: 15px !important;
+  }
+
+  .sheet-pioneer-text {
+    font-size: 11px !important;
+    color: #4b5563 !important;
+  }
+
+  /* Compactação de Notas */
+  .sheet-notes-section {
+    background-color: #f9fafb !important;
+    border-left: 3px solid #00d95a !important;
+    padding: 12px 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .sheet-notes-item {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Compactação de Pagamento */
+  .sheet-payment-section {
+    background-color: #f9fafb !important;
+    border-left: 3px solid #3b82f6 !important;
+    padding: 12px 16px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .sheet-payment-item {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+
+  .sheet-divider {
+    margin-top: auto !important;
+    margin-bottom: 15px !important;
+  }
+}
