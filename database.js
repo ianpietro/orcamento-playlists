@@ -42,7 +42,7 @@ const DEFAULT_PLAYLISTS = [
   },
   {
     id: "7",
-    name: "Jovem Pan 2025 – As Melhores",
+    name: "Jovem Pan 2026 – As Melhores",
     url: "https://open.spotify.com/playlist/2NvJdKagjXVXOvJ9bFN5oj",
     followers: 54000
   },
@@ -60,7 +60,7 @@ const DEFAULT_PLAYLISTS = [
   },
   {
     id: "10",
-    name: "Mix FM 2025 – Rádio Mix FM",
+    name: "Mix FM 2026 – Rádio Mix FM",
     url: "https://open.spotify.com/playlist/4pvvi24Py5olPU5uQ8UJmX",
     followers: 44600
   },

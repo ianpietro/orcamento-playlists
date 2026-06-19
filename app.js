@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ----------------------------------------------------
 // 1. INICIALIZAÇÃO E ESTADO                           
 // ----------------------------------------------------
-const CURRENT_VERSION = "v1.7";
+const CURRENT_VERSION = "v1.8";
 
 function initDatabase() {
   const storedVersion = localStorage.getItem("orcaplay_version");
